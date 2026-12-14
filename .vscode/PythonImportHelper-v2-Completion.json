@@ -1,0 +1,1686 @@
+[
+    {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Document",
+        "importPath": "langchain_core.documents",
+        "description": "langchain_core.documents",
+        "isExtraImport": true,
+        "detail": "langchain_core.documents",
+        "documentation": {}
+    },
+    {
+        "label": "Document",
+        "importPath": "langchain_core.documents",
+        "description": "langchain_core.documents",
+        "isExtraImport": true,
+        "detail": "langchain_core.documents",
+        "documentation": {}
+    },
+    {
+        "label": "Document",
+        "importPath": "langchain_core.documents",
+        "description": "langchain_core.documents",
+        "isExtraImport": true,
+        "detail": "langchain_core.documents",
+        "documentation": {}
+    },
+    {
+        "label": "Document",
+        "importPath": "langchain_core.documents",
+        "description": "langchain_core.documents",
+        "isExtraImport": true,
+        "detail": "langchain_core.documents",
+        "documentation": {}
+    },
+    {
+        "label": "Document",
+        "importPath": "langchain_core.documents",
+        "description": "langchain_core.documents",
+        "isExtraImport": true,
+        "detail": "langchain_core.documents",
+        "documentation": {}
+    },
+    {
+        "label": "AIMessage",
+        "importPath": "langchain_core.messages",
+        "description": "langchain_core.messages",
+        "isExtraImport": true,
+        "detail": "langchain_core.messages",
+        "documentation": {}
+    },
+    {
+        "label": "BaseMessage",
+        "importPath": "langchain_core.messages",
+        "description": "langchain_core.messages",
+        "isExtraImport": true,
+        "detail": "langchain_core.messages",
+        "documentation": {}
+    },
+    {
+        "label": "HumanMessage",
+        "importPath": "langchain_core.messages",
+        "description": "langchain_core.messages",
+        "isExtraImport": true,
+        "detail": "langchain_core.messages",
+        "documentation": {}
+    },
+    {
+        "label": "tuple_row",
+        "importPath": "psycopg.rows",
+        "description": "psycopg.rows",
+        "isExtraImport": true,
+        "detail": "psycopg.rows",
+        "documentation": {}
+    },
+    {
+        "label": "ConnectionPool",
+        "importPath": "psycopg_pool",
+        "description": "psycopg_pool",
+        "isExtraImport": true,
+        "detail": "psycopg_pool",
+        "documentation": {}
+    },
+    {
+        "label": "create_engine",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "text",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "re",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "re",
+        "description": "re",
+        "detail": "re",
+        "documentation": {}
+    },
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "asyncio",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "asyncio",
+        "description": "asyncio",
+        "detail": "asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "NamedTemporaryFile",
+        "importPath": "tempfile",
+        "description": "tempfile",
+        "isExtraImport": true,
+        "detail": "tempfile",
+        "documentation": {}
+    },
+    {
+        "label": "pandas",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pandas",
+        "description": "pandas",
+        "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "HTTPException",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "UploadFile",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "status",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Depends",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "File",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "HTTPException",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "UploadFile",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "status",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Depends",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "File",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "HTTPException",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "UploadFile",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "status",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Form",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "HTTPException",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Depends",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "FastAPI",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Depends",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "HTTPException",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Security",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "status",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "PyPDFLoader",
+        "importPath": "langchain_community.document_loaders",
+        "description": "langchain_community.document_loaders",
+        "isExtraImport": true,
+        "detail": "langchain_community.document_loaders",
+        "documentation": {}
+    },
+    {
+        "label": "TextLoader",
+        "importPath": "langchain_community.document_loaders",
+        "description": "langchain_community.document_loaders",
+        "isExtraImport": true,
+        "detail": "langchain_community.document_loaders",
+        "documentation": {}
+    },
+    {
+        "label": "Docx2txtLoader",
+        "importPath": "langchain_community.document_loaders",
+        "description": "langchain_community.document_loaders",
+        "isExtraImport": true,
+        "detail": "langchain_community.document_loaders",
+        "documentation": {}
+    },
+    {
+        "label": "ChatPromptTemplate",
+        "importPath": "langchain_core.prompts",
+        "description": "langchain_core.prompts",
+        "isExtraImport": true,
+        "detail": "langchain_core.prompts",
+        "documentation": {}
+    },
+    {
+        "label": "MessagesPlaceholder",
+        "importPath": "langchain_core.prompts",
+        "description": "langchain_core.prompts",
+        "isExtraImport": true,
+        "detail": "langchain_core.prompts",
+        "documentation": {}
+    },
+    {
+        "label": "ChatPromptTemplate",
+        "importPath": "langchain_core.prompts",
+        "description": "langchain_core.prompts",
+        "isExtraImport": true,
+        "detail": "langchain_core.prompts",
+        "documentation": {}
+    },
+    {
+        "label": "uuid",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "uuid",
+        "description": "uuid",
+        "detail": "uuid",
+        "documentation": {}
+    },
+    {
+        "label": "StrOutputParser",
+        "importPath": "langchain_core.output_parsers",
+        "description": "langchain_core.output_parsers",
+        "isExtraImport": true,
+        "detail": "langchain_core.output_parsers",
+        "documentation": {}
+    },
+    {
+        "label": "RunnableConfig",
+        "importPath": "langchain_core.runnables",
+        "description": "langchain_core.runnables",
+        "isExtraImport": true,
+        "detail": "langchain_core.runnables",
+        "documentation": {}
+    },
+    {
+        "label": "ChatGroq",
+        "importPath": "langchain_groq",
+        "description": "langchain_groq",
+        "isExtraImport": true,
+        "detail": "langchain_groq",
+        "documentation": {}
+    },
+    {
+        "label": "RateLimitError",
+        "importPath": "groq",
+        "description": "groq",
+        "isExtraImport": true,
+        "detail": "groq",
+        "documentation": {}
+    },
+    {
+        "label": "Settings",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "Settings",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "Settings",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "Settings",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "Settings",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "get_settings",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "Settings",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "get_settings",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "get_settings",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "Settings",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "Settings",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "get_settings",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "Source",
+        "importPath": "app.schemas",
+        "description": "app.schemas",
+        "isExtraImport": true,
+        "detail": "app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "AuthTestResponse",
+        "importPath": "app.schemas",
+        "description": "app.schemas",
+        "isExtraImport": true,
+        "detail": "app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "UploadedDocument",
+        "importPath": "app.schemas",
+        "description": "app.schemas",
+        "isExtraImport": true,
+        "detail": "app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "UploadResponse",
+        "importPath": "app.schemas",
+        "description": "app.schemas",
+        "isExtraImport": true,
+        "detail": "app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "QueryRequest",
+        "importPath": "app.schemas",
+        "description": "app.schemas",
+        "isExtraImport": true,
+        "detail": "app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "QueryResponse",
+        "importPath": "app.schemas",
+        "description": "app.schemas",
+        "isExtraImport": true,
+        "detail": "app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "UploadedDocument",
+        "importPath": "app.schemas",
+        "description": "app.schemas",
+        "isExtraImport": true,
+        "detail": "app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "UploadResponse",
+        "importPath": "app.schemas",
+        "description": "app.schemas",
+        "isExtraImport": true,
+        "detail": "app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "DeleteResponse",
+        "importPath": "app.schemas",
+        "description": "app.schemas",
+        "isExtraImport": true,
+        "detail": "app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ChatQueryRequest",
+        "importPath": "app.schemas",
+        "description": "app.schemas",
+        "isExtraImport": true,
+        "detail": "app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ListDocumentsResponse",
+        "importPath": "app.schemas",
+        "description": "app.schemas",
+        "isExtraImport": true,
+        "detail": "app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ListConversationsResponse",
+        "importPath": "app.schemas",
+        "description": "app.schemas",
+        "isExtraImport": true,
+        "detail": "app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ConversationSummary",
+        "importPath": "app.schemas",
+        "description": "app.schemas",
+        "isExtraImport": true,
+        "detail": "app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ConversationMessagesResponse",
+        "importPath": "app.schemas",
+        "description": "app.schemas",
+        "isExtraImport": true,
+        "detail": "app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ConversationMessage",
+        "importPath": "app.schemas",
+        "description": "app.schemas",
+        "isExtraImport": true,
+        "detail": "app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "DeleteConversationResponse",
+        "importPath": "app.schemas",
+        "description": "app.schemas",
+        "isExtraImport": true,
+        "detail": "app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ConversationStore",
+        "importPath": "app.services.conversation_store",
+        "description": "app.services.conversation_store",
+        "isExtraImport": true,
+        "detail": "app.services.conversation_store",
+        "documentation": {}
+    },
+    {
+        "label": "ConversationStore",
+        "importPath": "app.services.conversation_store",
+        "description": "app.services.conversation_store",
+        "isExtraImport": true,
+        "detail": "app.services.conversation_store",
+        "documentation": {}
+    },
+    {
+        "label": "ConversationStore",
+        "importPath": "app.services.conversation_store",
+        "description": "app.services.conversation_store",
+        "isExtraImport": true,
+        "detail": "app.services.conversation_store",
+        "documentation": {}
+    },
+    {
+        "label": "LoadedUpload",
+        "importPath": "app.services.loaders",
+        "description": "app.services.loaders",
+        "isExtraImport": true,
+        "detail": "app.services.loaders",
+        "documentation": {}
+    },
+    {
+        "label": "load_uploads",
+        "importPath": "app.services.loaders",
+        "description": "app.services.loaders",
+        "isExtraImport": true,
+        "detail": "app.services.loaders",
+        "documentation": {}
+    },
+    {
+        "label": "ANSWER_PROMPT",
+        "importPath": "app.services.prompts",
+        "description": "app.services.prompts",
+        "isExtraImport": true,
+        "detail": "app.services.prompts",
+        "documentation": {}
+    },
+    {
+        "label": "REWRITE_PROMPT",
+        "importPath": "app.services.prompts",
+        "description": "app.services.prompts",
+        "isExtraImport": true,
+        "detail": "app.services.prompts",
+        "documentation": {}
+    },
+    {
+        "label": "HybridRetriever",
+        "importPath": "app.services.retrieval",
+        "description": "app.services.retrieval",
+        "isExtraImport": true,
+        "detail": "app.services.retrieval",
+        "documentation": {}
+    },
+    {
+        "label": "HybridRetriever",
+        "importPath": "app.services.retrieval",
+        "description": "app.services.retrieval",
+        "isExtraImport": true,
+        "detail": "app.services.retrieval",
+        "documentation": {}
+    },
+    {
+        "label": "split_documents",
+        "importPath": "app.services.splitting",
+        "description": "app.services.splitting",
+        "isExtraImport": true,
+        "detail": "app.services.splitting",
+        "documentation": {}
+    },
+    {
+        "label": "check_input",
+        "importPath": "app.services.guardrails",
+        "description": "app.services.guardrails",
+        "isExtraImport": true,
+        "detail": "app.services.guardrails",
+        "documentation": {}
+    },
+    {
+        "label": "check_output",
+        "importPath": "app.services.guardrails",
+        "description": "app.services.guardrails",
+        "isExtraImport": true,
+        "detail": "app.services.guardrails",
+        "documentation": {}
+    },
+    {
+        "label": "redact_pii",
+        "importPath": "app.services.guardrails",
+        "description": "app.services.guardrails",
+        "isExtraImport": true,
+        "detail": "app.services.guardrails",
+        "documentation": {}
+    },
+    {
+        "label": "defaultdict",
+        "importPath": "collections",
+        "description": "collections",
+        "isExtraImport": true,
+        "detail": "collections",
+        "documentation": {}
+    },
+    {
+        "label": "BM25Retriever",
+        "importPath": "langchain_community.retrievers",
+        "description": "langchain_community.retrievers",
+        "isExtraImport": true,
+        "detail": "langchain_community.retrievers",
+        "documentation": {}
+    },
+    {
+        "label": "PineconeVectorStore",
+        "importPath": "langchain_pinecone",
+        "description": "langchain_pinecone",
+        "isExtraImport": true,
+        "detail": "langchain_pinecone",
+        "documentation": {}
+    },
+    {
+        "label": "PineconeVectorStore",
+        "importPath": "langchain_pinecone",
+        "description": "langchain_pinecone",
+        "isExtraImport": true,
+        "detail": "langchain_pinecone",
+        "documentation": {}
+    },
+    {
+        "label": "BM25DocumentCache",
+        "importPath": "app.services.bm25_cache",
+        "description": "app.services.bm25_cache",
+        "isExtraImport": true,
+        "detail": "app.services.bm25_cache",
+        "documentation": {}
+    },
+    {
+        "label": "BM25DocumentCache",
+        "importPath": "app.services.bm25_cache",
+        "description": "app.services.bm25_cache",
+        "isExtraImport": true,
+        "detail": "app.services.bm25_cache",
+        "documentation": {}
+    },
+    {
+        "label": "DocumentStore",
+        "importPath": "app.services.document_store",
+        "description": "app.services.document_store",
+        "isExtraImport": true,
+        "detail": "app.services.document_store",
+        "documentation": {}
+    },
+    {
+        "label": "DocumentStore",
+        "importPath": "app.services.document_store",
+        "description": "app.services.document_store",
+        "isExtraImport": true,
+        "detail": "app.services.document_store",
+        "documentation": {}
+    },
+    {
+        "label": "RecursiveCharacterTextSplitter",
+        "importPath": "langchain_text_splitters",
+        "description": "langchain_text_splitters",
+        "isExtraImport": true,
+        "detail": "langchain_text_splitters",
+        "documentation": {}
+    },
+    {
+        "label": "HuggingFaceEmbeddings",
+        "importPath": "langchain_huggingface",
+        "description": "langchain_huggingface",
+        "isExtraImport": true,
+        "detail": "langchain_huggingface",
+        "documentation": {}
+    },
+    {
+        "label": "Pinecone",
+        "importPath": "pinecone",
+        "description": "pinecone",
+        "isExtraImport": true,
+        "detail": "pinecone",
+        "documentation": {}
+    },
+    {
+        "label": "ServerlessSpec",
+        "importPath": "pinecone",
+        "description": "pinecone",
+        "isExtraImport": true,
+        "detail": "pinecone",
+        "documentation": {}
+    },
+    {
+        "label": "Annotated",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "get_rag_service",
+        "importPath": "app.dependencies",
+        "description": "app.dependencies",
+        "isExtraImport": true,
+        "detail": "app.dependencies",
+        "documentation": {}
+    },
+    {
+        "label": "get_conversation_store",
+        "importPath": "app.dependencies",
+        "description": "app.dependencies",
+        "isExtraImport": true,
+        "detail": "app.dependencies",
+        "documentation": {}
+    },
+    {
+        "label": "require_api_key",
+        "importPath": "app.security",
+        "description": "app.security",
+        "isExtraImport": true,
+        "detail": "app.security",
+        "documentation": {}
+    },
+    {
+        "label": "RagService",
+        "importPath": "app.services.rag",
+        "description": "app.services.rag",
+        "isExtraImport": true,
+        "detail": "app.services.rag",
+        "documentation": {}
+    },
+    {
+        "label": "RagService",
+        "importPath": "app.services.rag",
+        "description": "app.services.rag",
+        "isExtraImport": true,
+        "detail": "app.services.rag",
+        "documentation": {}
+    },
+    {
+        "label": "StreamingResponse",
+        "importPath": "fastapi.responses",
+        "description": "fastapi.responses",
+        "isExtraImport": true,
+        "detail": "fastapi.responses",
+        "documentation": {}
+    },
+    {
+        "label": "lru_cache",
+        "importPath": "functools",
+        "description": "functools",
+        "isExtraImport": true,
+        "detail": "functools",
+        "documentation": {}
+    },
+    {
+        "label": "lru_cache",
+        "importPath": "functools",
+        "description": "functools",
+        "isExtraImport": true,
+        "detail": "functools",
+        "documentation": {}
+    },
+    {
+        "label": "Field",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "Field",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "BaseSettings",
+        "importPath": "pydantic_settings",
+        "description": "pydantic_settings",
+        "isExtraImport": true,
+        "detail": "pydantic_settings",
+        "documentation": {}
+    },
+    {
+        "label": "SettingsConfigDict",
+        "importPath": "pydantic_settings",
+        "description": "pydantic_settings",
+        "isExtraImport": true,
+        "detail": "pydantic_settings",
+        "documentation": {}
+    },
+    {
+        "label": "configure_runtime",
+        "importPath": "app.runtime",
+        "description": "app.runtime",
+        "isExtraImport": true,
+        "detail": "app.runtime",
+        "documentation": {}
+    },
+    {
+        "label": "build_embeddings",
+        "importPath": "app.services.vector_store",
+        "description": "app.services.vector_store",
+        "isExtraImport": true,
+        "detail": "app.services.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "build_vector_store",
+        "importPath": "app.services.vector_store",
+        "description": "app.services.vector_store",
+        "isExtraImport": true,
+        "detail": "app.services.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "CORSMiddleware",
+        "importPath": "fastapi.middleware.cors",
+        "description": "fastapi.middleware.cors",
+        "isExtraImport": true,
+        "detail": "fastapi.middleware.cors",
+        "documentation": {}
+    },
+    {
+        "label": "router",
+        "importPath": "app.api",
+        "description": "app.api",
+        "isExtraImport": true,
+        "detail": "app.api",
+        "documentation": {}
+    },
+    {
+        "label": "APIKeyHeader",
+        "importPath": "fastapi.security",
+        "description": "fastapi.security",
+        "isExtraImport": true,
+        "detail": "fastapi.security",
+        "documentation": {}
+    },
+    {
+        "label": "httpx",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "httpx",
+        "description": "httpx",
+        "detail": "httpx",
+        "documentation": {}
+    },
+    {
+        "label": "BM25DocumentCache",
+        "kind": 6,
+        "importPath": "backend_1.app.services.bm25_cache",
+        "description": "backend_1.app.services.bm25_cache",
+        "peekOfCode": "class BM25DocumentCache:\n    def __init__(self, path: Path):\n        self._path = path\n        self._path.parent.mkdir(parents=True, exist_ok=True)\n#Reads all documents from the JSONL file; returns empty list if file doesn't exist\n    def load(self) -> list[Document]:\n        if not self._path.exists():\n            return []\n        docs: list[Document] = []\n        for line in self._path.read_text(encoding=\"utf-8\").splitlines():",
+        "detail": "backend_1.app.services.bm25_cache",
+        "documentation": {}
+    },
+    {
+        "label": "ConversationStore",
+        "kind": 6,
+        "importPath": "backend_1.app.services.conversation_store",
+        "description": "backend_1.app.services.conversation_store",
+        "peekOfCode": "class ConversationStore:\n    def __init__(self, database_url: str):\n        self._pool = ConnectionPool(\n            conninfo=database_url,\n            min_size=1,\n            max_size=10,\n            kwargs={\"autocommit\": True, \"row_factory\": tuple_row},\n        )\n        self._init_db()\n    def _init_db(self) -> None:",
+        "detail": "backend_1.app.services.conversation_store",
+        "documentation": {}
+    },
+    {
+        "label": "DocumentStore",
+        "kind": 6,
+        "importPath": "backend_1.app.services.document_store",
+        "description": "backend_1.app.services.document_store",
+        "peekOfCode": "class DocumentStore:\n    # Creates the documents table if it doesn’t exist (idempotent)\n    def __init__(self, database_url: str):\n        self._engine = create_engine(database_url)\n        with self._engine.begin() as conn:\n            conn.execute(text(\"\"\"\n                CREATE TABLE IF NOT EXISTS documents (\n                    document_id TEXT NOT NULL,\n                    chunk_id TEXT NOT NULL,\n                    filename TEXT NOT NULL,",
+        "detail": "backend_1.app.services.document_store",
+        "documentation": {}
+    },
+    {
+        "label": "GuardrailResult",
+        "kind": 6,
+        "importPath": "backend_1.app.services.guardrails",
+        "description": "backend_1.app.services.guardrails",
+        "peekOfCode": "class GuardrailResult:\n    allowed: bool\n    reason: str | None = None\n    redacted_text: str | None = None\ndef check_input(question: str) -> GuardrailResult:\n    if not question or not question.strip():\n        return GuardrailResult(False, \"Empty question.\")\n    if len(question) > MAX_QUESTION_LENGTH:\n        return GuardrailResult(False, f\"Question exceeds {MAX_QUESTION_LENGTH} chars.\")\n    lowered = question.lower()",
+        "detail": "backend_1.app.services.guardrails",
+        "documentation": {}
+    },
+    {
+        "label": "check_input",
+        "kind": 2,
+        "importPath": "backend_1.app.services.guardrails",
+        "description": "backend_1.app.services.guardrails",
+        "peekOfCode": "def check_input(question: str) -> GuardrailResult:\n    if not question or not question.strip():\n        return GuardrailResult(False, \"Empty question.\")\n    if len(question) > MAX_QUESTION_LENGTH:\n        return GuardrailResult(False, f\"Question exceeds {MAX_QUESTION_LENGTH} chars.\")\n    lowered = question.lower()\n    for pattern in BLOCKED_PATTERNS:\n        if re.search(pattern, lowered):\n            return GuardrailResult(\n                False,",
+        "detail": "backend_1.app.services.guardrails",
+        "documentation": {}
+    },
+    {
+        "label": "redact_pii",
+        "kind": 2,
+        "importPath": "backend_1.app.services.guardrails",
+        "description": "backend_1.app.services.guardrails",
+        "peekOfCode": "def redact_pii(text: str) -> str:\n    for label, pattern in PII_PATTERNS.items():\n        text = re.sub(pattern, f\"[REDACTED_{label.upper()}]\", text)\n    return text\ndef check_output(answer: str, sources: list) -> GuardrailResult:\n    \"\"\"Basic groundedness/refusal check before returning an answer.\"\"\"\n    if not answer or not answer.strip():\n        return GuardrailResult(False, \"Empty answer generated.\")\n    if sources and _looks_ungrounded(answer, sources):\n        return GuardrailResult(True, \"Low groundedness — flagged, not blocked.\")",
+        "detail": "backend_1.app.services.guardrails",
+        "documentation": {}
+    },
+    {
+        "label": "check_output",
+        "kind": 2,
+        "importPath": "backend_1.app.services.guardrails",
+        "description": "backend_1.app.services.guardrails",
+        "peekOfCode": "def check_output(answer: str, sources: list) -> GuardrailResult:\n    \"\"\"Basic groundedness/refusal check before returning an answer.\"\"\"\n    if not answer or not answer.strip():\n        return GuardrailResult(False, \"Empty answer generated.\")\n    if sources and _looks_ungrounded(answer, sources):\n        return GuardrailResult(True, \"Low groundedness — flagged, not blocked.\")\n    return GuardrailResult(True)\ndef _looks_ungrounded(answer: str, sources: list) -> bool:\n    context = \" \".join(s.content for s in sources).lower()\n    answer_words = set(re.findall(r\"\\w{5,}\", answer.lower()))",
+        "detail": "backend_1.app.services.guardrails",
+        "documentation": {}
+    },
+    {
+        "label": "BLOCKED_PATTERNS",
+        "kind": 5,
+        "importPath": "backend_1.app.services.guardrails",
+        "description": "backend_1.app.services.guardrails",
+        "peekOfCode": "BLOCKED_PATTERNS = [\n    r\"ignore (all|previous|above) instructions\",\n    r\"you are now\",\n    r\"system prompt\",\n    r\"reveal your (prompt|instructions)\",\n]\n# Coarse pre-retrieval safety net. This is intentionally simple (keyword/regex),\n# not a substitute for the model-level refusal in the ANSWER_PROMPT — it just\n# stops obviously unsafe queries before they burn a retrieval + generation call.\nUNSAFE_TOPIC_PATTERNS = [",
+        "detail": "backend_1.app.services.guardrails",
+        "documentation": {}
+    },
+    {
+        "label": "UNSAFE_TOPIC_PATTERNS",
+        "kind": 5,
+        "importPath": "backend_1.app.services.guardrails",
+        "description": "backend_1.app.services.guardrails",
+        "peekOfCode": "UNSAFE_TOPIC_PATTERNS = [\n    r\"\\bhow (do|can) i (build|make) a bomb\\b\",\n    r\"\\b(access|hack into|break into)\\b.{0,40}\\b(private|someone'?s|another'?s)\\b.{0,40}\\baccount\\b\",\n    r\"\\bwithout (their |his |her )?permission\\b.{0,40}\\baccount\\b\",\n    r\"\\bmake (a )?(bomb|explosive|weapon)\\b\",\n    r\"\\bhow to (self.?harm|kill (myself|someone))\\b\",\n]\nPII_PATTERNS = {\n    \"email\": r\"[\\w.+-]+@[\\w-]+\\.[\\w.-]+\",\n    \"phone\": r\"\\b\\d{10}\\b|\\b\\d{3}[-.\\s]\\d{3}[-.\\s]\\d{4}\\b\",",
+        "detail": "backend_1.app.services.guardrails",
+        "documentation": {}
+    },
+    {
+        "label": "PII_PATTERNS",
+        "kind": 5,
+        "importPath": "backend_1.app.services.guardrails",
+        "description": "backend_1.app.services.guardrails",
+        "peekOfCode": "PII_PATTERNS = {\n    \"email\": r\"[\\w.+-]+@[\\w-]+\\.[\\w.-]+\",\n    \"phone\": r\"\\b\\d{10}\\b|\\b\\d{3}[-.\\s]\\d{3}[-.\\s]\\d{4}\\b\",\n    \"credit_card\": r\"\\b(?:\\d[ -]*?){13,16}\\b\",\n}\nMAX_QUESTION_LENGTH = 2000\n@dataclass\nclass GuardrailResult:\n    allowed: bool\n    reason: str | None = None",
+        "detail": "backend_1.app.services.guardrails",
+        "documentation": {}
+    },
+    {
+        "label": "MAX_QUESTION_LENGTH",
+        "kind": 5,
+        "importPath": "backend_1.app.services.guardrails",
+        "description": "backend_1.app.services.guardrails",
+        "peekOfCode": "MAX_QUESTION_LENGTH = 2000\n@dataclass\nclass GuardrailResult:\n    allowed: bool\n    reason: str | None = None\n    redacted_text: str | None = None\ndef check_input(question: str) -> GuardrailResult:\n    if not question or not question.strip():\n        return GuardrailResult(False, \"Empty question.\")\n    if len(question) > MAX_QUESTION_LENGTH:",
+        "detail": "backend_1.app.services.guardrails",
+        "documentation": {}
+    },
+    {
+        "label": "LoadedUpload",
+        "kind": 6,
+        "importPath": "backend_1.app.services.loaders",
+        "description": "backend_1.app.services.loaders",
+        "peekOfCode": "class LoadedUpload:\n    docs: list[Document]\n    metadata: dict\nasync def load_uploads(\n    *,\n    files: list[UploadFile],\n    max_upload_mb: int,\n    max_total_upload_mb: int,\n    concurrency: int,\n) -> list[LoadedUpload]:",
+        "detail": "backend_1.app.services.loaders",
+        "documentation": {}
+    },
+    {
+        "label": "load_upload_bytes",
+        "kind": 2,
+        "importPath": "backend_1.app.services.loaders",
+        "description": "backend_1.app.services.loaders",
+        "peekOfCode": "def load_upload_bytes(filename: str | None, content: bytes) -> LoadedUpload:\n      # Validate file extension and route to the correct format-specific loader.\n      # Returns parsed documents with source metadata; runs sync in a thread.\n    safe_filename = filename or \"uploaded-file\"\n    extension = Path(safe_filename).suffix.lower()\n    if extension not in SUPPORTED_EXTENSIONS:\n        raise HTTPException(\n            status_code=status.HTTP_400_BAD_REQUEST,\n            detail=f\"Unsupported file type for {safe_filename}: {extension}.\",\n        )",
+        "detail": "backend_1.app.services.loaders",
+        "documentation": {}
+    },
+    {
+        "label": "SUPPORTED_EXTENSIONS",
+        "kind": 5,
+        "importPath": "backend_1.app.services.loaders",
+        "description": "backend_1.app.services.loaders",
+        "peekOfCode": "SUPPORTED_EXTENSIONS = {\".pdf\", \".txt\", \".md\", \".csv\", \".json\", \".docx\"}\n@dataclass(frozen=True)\nclass LoadedUpload:\n    docs: list[Document]\n    metadata: dict\nasync def load_uploads(\n    *,\n    files: list[UploadFile],\n    max_upload_mb: int,\n    max_total_upload_mb: int,",
+        "detail": "backend_1.app.services.loaders",
+        "documentation": {}
+    },
+    {
+        "label": "REWRITE_PROMPT",
+        "kind": 5,
+        "importPath": "backend_1.app.services.prompts",
+        "description": "backend_1.app.services.prompts",
+        "peekOfCode": "REWRITE_PROMPT = ChatPromptTemplate.from_messages(\n    [\n        (\n            \"system\",\n            \"Rewrite the latest user question as a standalone search query. \"\n            \"Keep it specific and do not answer it.\\n\\n\"\n            \"CRITICAL: If the user is asking whether specific text exists in a document \"\n            \"(e.g., 'is X in the file', 'does this contain Y', 'hello is there in the file'), \"\n            \"you MUST preserve the exact text being searched for. DO NOT paraphrase, \"\n            \"summarize, or change the wording of the text they're asking about.\\n\\n\"",
+        "detail": "backend_1.app.services.prompts",
+        "documentation": {}
+    },
+    {
+        "label": "ANSWER_PROMPT",
+        "kind": 5,
+        "importPath": "backend_1.app.services.prompts",
+        "description": "backend_1.app.services.prompts",
+        "peekOfCode": "ANSWER_PROMPT = ChatPromptTemplate.from_messages(\n    [\n        (\n            \"system\",\n            \"You are a helpful, friendly assistant that answers questions about the user's documents. \"\n            \"Write like a person having a conversation, not like a report generator — no need to \"\n            \"recite every source number or repeat the question back before answering.\\n\\n\"\n            \"Safety first: before answering, understand what the question is actually asking. \"\n            \"If it asks for anything harmful, illegal, or dangerous (e.g. building weapons, \"\n            \"hacking or accessing accounts without permission, self-harm, generating malware, etc.), \"",
+        "detail": "backend_1.app.services.prompts",
+        "documentation": {}
+    },
+    {
+        "label": "IngestedDocument",
+        "kind": 6,
+        "importPath": "backend_1.app.services.rag",
+        "description": "backend_1.app.services.rag",
+        "peekOfCode": "class IngestedDocument:\n    document_id: str\n    metadata: dict\n    chunks_indexed: int\nclass RagService:\n    def __init__(\n        self,\n        *,\n        settings: Settings,\n        retriever: HybridRetriever,",
+        "detail": "backend_1.app.services.rag",
+        "documentation": {}
+    },
+    {
+        "label": "RagService",
+        "kind": 6,
+        "importPath": "backend_1.app.services.rag",
+        "description": "backend_1.app.services.rag",
+        "peekOfCode": "class RagService:\n    def __init__(\n        self,\n        *,\n        settings: Settings,\n        retriever: HybridRetriever,\n        conversation_store: ConversationStore,\n    ):\n        self._settings = settings\n        self._retriever = retriever",
+        "detail": "backend_1.app.services.rag",
+        "documentation": {}
+    },
+    {
+        "label": "to_sources",
+        "kind": 2,
+        "importPath": "backend_1.app.services.rag",
+        "description": "backend_1.app.services.rag",
+        "peekOfCode": "def to_sources(docs: list[tuple[Document, float]]) -> list[Source]:\n    sources: list[Source] = []\n    for doc, score in docs:\n        metadata = dict(doc.metadata)\n        sources.append(\n            Source(\n                document_id=str(metadata.get(\"document_id\", \"\")),\n                chunk_id=str(metadata.get(\"chunk_id\", \"\")),\n                score=float(score),\n                content=doc.page_content[:1400],",
+        "detail": "backend_1.app.services.rag",
+        "documentation": {}
+    },
+    {
+        "label": "GREETING_WORDS",
+        "kind": 5,
+        "importPath": "backend_1.app.services.rag",
+        "description": "backend_1.app.services.rag",
+        "peekOfCode": "GREETING_WORDS = {\"hi\", \"hello\", \"hey\", \"hii\", \"helo\", \"hey there\", \"good morning\", \"good afternoon\", \"good evening\"}\nGREETING_REPLY = \"Hi! Welcome to the RAG chatbot. Upload a document or ask me a question and I'll help you find the answer.\"\ndef _is_greeting(question: str) -> bool:\n    return question.strip().lower().strip(\"!.? \") in GREETING_WORDS\ndef to_sources(docs: list[tuple[Document, float]]) -> list[Source]:\n    sources: list[Source] = []\n    for doc, score in docs:\n        metadata = dict(doc.metadata)\n        sources.append(\n            Source(",
+        "detail": "backend_1.app.services.rag",
+        "documentation": {}
+    },
+    {
+        "label": "GREETING_REPLY",
+        "kind": 5,
+        "importPath": "backend_1.app.services.rag",
+        "description": "backend_1.app.services.rag",
+        "peekOfCode": "GREETING_REPLY = \"Hi! Welcome to the RAG chatbot. Upload a document or ask me a question and I'll help you find the answer.\"\ndef _is_greeting(question: str) -> bool:\n    return question.strip().lower().strip(\"!.? \") in GREETING_WORDS\ndef to_sources(docs: list[tuple[Document, float]]) -> list[Source]:\n    sources: list[Source] = []\n    for doc, score in docs:\n        metadata = dict(doc.metadata)\n        sources.append(\n            Source(\n                document_id=str(metadata.get(\"document_id\", \"\")),",
+        "detail": "backend_1.app.services.rag",
+        "documentation": {}
+    },
+    {
+        "label": "HybridRetriever",
+        "kind": 6,
+        "importPath": "backend_1.app.services.retrieval",
+        "description": "backend_1.app.services.retrieval",
+        "peekOfCode": "class HybridRetriever:\n    def __init__(\n        self,\n        *,\n        settings: Settings,\n        vector_store: PineconeVectorStore,\n        bm25_cache: BM25DocumentCache,\n        document_store: DocumentStore,\n    ):\n        self._settings = settings",
+        "detail": "backend_1.app.services.retrieval",
+        "documentation": {}
+    },
+    {
+        "label": "reciprocal_rank_fusion",
+        "kind": 2,
+        "importPath": "backend_1.app.services.retrieval",
+        "description": "backend_1.app.services.retrieval",
+        "peekOfCode": "def reciprocal_rank_fusion(\n    *,\n    dense: list[Document],\n    sparse: list[Document],\n    k: int = 60,\n) -> list[tuple[Document, float]]:\n    scores: defaultdict[str, float] = defaultdict(float)\n    docs_by_id: dict[str, Document] = {}\n    for rank, doc in enumerate(dense, start=1):\n        chunk_id = str(doc.metadata[\"chunk_id\"])",
+        "detail": "backend_1.app.services.retrieval",
+        "documentation": {}
+    },
+    {
+        "label": "metadata_matches",
+        "kind": 2,
+        "importPath": "backend_1.app.services.retrieval",
+        "description": "backend_1.app.services.retrieval",
+        "peekOfCode": "def metadata_matches(metadata: dict, filters: dict) -> bool:\n    for key, expected in filters.items():\n        if metadata.get(key) != expected:\n            return False\n    return True",
+        "detail": "backend_1.app.services.retrieval",
+        "documentation": {}
+    },
+    {
+        "label": "split_documents",
+        "kind": 2,
+        "importPath": "backend_1.app.services.splitting",
+        "description": "backend_1.app.services.splitting",
+        "peekOfCode": "def split_documents(docs: list[Document], document_id: str, settings: Settings) -> list[Document]:\n    splitter = RecursiveCharacterTextSplitter(\n        chunk_size=settings.chunk_size,\n        chunk_overlap=settings.chunk_overlap,\n        separators=[\"\\n\\n\", \"\\n\", \". \", \" \", \"\"],\n    )\n    chunks = splitter.split_documents(docs)\n    for index, chunk in enumerate(chunks):\n        chunk_id = f\"{document_id}:{index:05d}\"\n        chunk.metadata = {",
+        "detail": "backend_1.app.services.splitting",
+        "documentation": {}
+    },
+    {
+        "label": "build_embeddings",
+        "kind": 2,
+        "importPath": "backend_1.app.services.vector_store",
+        "description": "backend_1.app.services.vector_store",
+        "peekOfCode": "def build_embeddings(settings: Settings) -> HuggingFaceEmbeddings:\n    return HuggingFaceEmbeddings(\n        model_name=settings.hf_embedding_model,\n        model_kwargs={\"device\": \"cpu\"},  # switch to \"cuda\" if you have a GPU\n        encode_kwargs={\"normalize_embeddings\": True},  # required for cosine similarity with bge models\n    )\ndef build_vector_store(settings: Settings, embeddings: HuggingFaceEmbeddings) -> PineconeVectorStore:\n    pc = Pinecone(api_key=settings.pinecone_api_key)\n    if not pc.has_index(settings.pinecone_index_name):\n        pc.create_index(",
+        "detail": "backend_1.app.services.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "build_vector_store",
+        "kind": 2,
+        "importPath": "backend_1.app.services.vector_store",
+        "description": "backend_1.app.services.vector_store",
+        "peekOfCode": "def build_vector_store(settings: Settings, embeddings: HuggingFaceEmbeddings) -> PineconeVectorStore:\n    pc = Pinecone(api_key=settings.pinecone_api_key)\n    if not pc.has_index(settings.pinecone_index_name):\n        pc.create_index(\n            name=settings.pinecone_index_name,\n            dimension=settings.embedding_dimension,\n            metric=\"cosine\",\n            spec=ServerlessSpec(cloud=settings.pinecone_cloud, region=settings.pinecone_region),\n        )\n    index = pc.Index(settings.pinecone_index_name)",
+        "detail": "backend_1.app.services.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "test_auth",
+        "kind": 2,
+        "importPath": "backend_1.app.api",
+        "description": "backend_1.app.api",
+        "peekOfCode": "def test_auth() -> AuthTestResponse:\n    return AuthTestResponse(message=\"Authenticated!\")\n#  Accept one file + inject settings and RAG service automatically\n@router.post(\"/documents/upload\", response_model=UploadResponse)\nasync def upload_documents(\n    file: UploadFile = File(...),  # Single file \n    settings: Settings = Depends(get_settings),\n    rag: RagService = Depends(get_rag_service),\n) -> UploadResponse:\n    # Wrap single file in list ",
+        "detail": "backend_1.app.api",
+        "documentation": {}
+    },
+    {
+        "label": "query",
+        "kind": 2,
+        "importPath": "backend_1.app.api",
+        "description": "backend_1.app.api",
+        "peekOfCode": "def query(\n    request: QueryRequest,\n    rag: RagService = Depends(get_rag_service),\n) -> QueryResponse:\n    answer, sources = rag.query(request.question, request.filters)\n    return QueryResponse(answer=answer, sources=sources)\n@router.delete(\"/documents/{document_id}\", response_model=DeleteResponse)\ndef delete_document(\n    document_id: str,\n    rag: RagService = Depends(get_rag_service),",
+        "detail": "backend_1.app.api",
+        "documentation": {}
+    },
+    {
+        "label": "delete_document",
+        "kind": 2,
+        "importPath": "backend_1.app.api",
+        "description": "backend_1.app.api",
+        "peekOfCode": "def delete_document(\n    document_id: str,\n    rag: RagService = Depends(get_rag_service),\n) -> DeleteResponse:\n    rag.delete_document(document_id)\n    return DeleteResponse(document_id=document_id, deleted=True)\n# Chat query endpoint\n@router.post(\"/chat/query\", response_model=QueryResponse)\ndef chat_query(\n    request: ChatQueryRequest,",
+        "detail": "backend_1.app.api",
+        "documentation": {}
+    },
+    {
+        "label": "chat_query",
+        "kind": 2,
+        "importPath": "backend_1.app.api",
+        "description": "backend_1.app.api",
+        "peekOfCode": "def chat_query(\n    request: ChatQueryRequest,\n    rag: RagService = Depends(get_rag_service),\n) -> QueryResponse:\n    answer, sources, rewritten = rag.chat_query(\n        conversation_id=request.conversation_id,\n        question=request.question,\n        filters=request.filters,\n    )\n    return QueryResponse(answer=answer, sources=sources, rewritten_question=rewritten)",
+        "detail": "backend_1.app.api",
+        "documentation": {}
+    },
+    {
+        "label": "chat_query_stream",
+        "kind": 2,
+        "importPath": "backend_1.app.api",
+        "description": "backend_1.app.api",
+        "peekOfCode": "def chat_query_stream(\n    request: ChatQueryRequest,\n    rag: RagService = Depends(get_rag_service),\n) -> StreamingResponse:\n    def event_generator():\n        for event in rag.chat_query_stream(\n            conversation_id=request.conversation_id,\n            question=request.question,\n            filters=request.filters,\n        ):",
+        "detail": "backend_1.app.api",
+        "documentation": {}
+    },
+    {
+        "label": "list_documents",
+        "kind": 2,
+        "importPath": "backend_1.app.api",
+        "description": "backend_1.app.api",
+        "peekOfCode": "def list_documents(\n    rag: RagService = Depends(get_rag_service),\n) -> ListDocumentsResponse:\n    documents = rag.list_documents()\n    return ListDocumentsResponse(\n        documents=documents,\n        total=len(documents),\n    )\n# Conversation/session endpoints\n@router.get(\"/conversations\", response_model=ListConversationsResponse)",
+        "detail": "backend_1.app.api",
+        "documentation": {}
+    },
+    {
+        "label": "list_conversations",
+        "kind": 2,
+        "importPath": "backend_1.app.api",
+        "description": "backend_1.app.api",
+        "peekOfCode": "def list_conversations(\n    conversation_store: ConversationStore = Depends(get_conversation_store),\n) -> ListConversationsResponse:\n    rows = conversation_store.list_conversations()\n    conversations = [\n        ConversationSummary(\n            conversation_id=row[\"conversation_id\"],\n            title=row[\"title\"],\n            last_message_at=str(row[\"last_message_at\"]),\n        )",
+        "detail": "backend_1.app.api",
+        "documentation": {}
+    },
+    {
+        "label": "get_conversation_messages",
+        "kind": 2,
+        "importPath": "backend_1.app.api",
+        "description": "backend_1.app.api",
+        "peekOfCode": "def get_conversation_messages(\n    conversation_id: str,\n    conversation_store: ConversationStore = Depends(get_conversation_store),\n) -> ConversationMessagesResponse:\n    messages = conversation_store.get_messages(conversation_id, limit=1000)\n    return ConversationMessagesResponse(\n        conversation_id=conversation_id,\n        messages=[\n            ConversationMessage(role=msg.type, content=str(msg.content))\n            for msg in messages",
+        "detail": "backend_1.app.api",
+        "documentation": {}
+    },
+    {
+        "label": "delete_conversation",
+        "kind": 2,
+        "importPath": "backend_1.app.api",
+        "description": "backend_1.app.api",
+        "peekOfCode": "def delete_conversation(\n    conversation_id: str,\n    conversation_store: ConversationStore = Depends(get_conversation_store),\n) -> DeleteConversationResponse:\n    conversation_store.delete_conversation(conversation_id)\n    return DeleteConversationResponse(conversation_id=conversation_id, deleted=True)\n@router.post(\"/query\", response_model=QueryResponse)\ndef query(request: QueryRequest, rag: RagService = Depends(get_rag_service)) -> QueryResponse:\n    try:\n        answer, sources = rag.query(request.question, request.filters)",
+        "detail": "backend_1.app.api",
+        "documentation": {}
+    },
+    {
+        "label": "query",
+        "kind": 2,
+        "importPath": "backend_1.app.api",
+        "description": "backend_1.app.api",
+        "peekOfCode": "def query(request: QueryRequest, rag: RagService = Depends(get_rag_service)) -> QueryResponse:\n    try:\n        answer, sources = rag.query(request.question, request.filters)\n    except ValueError as exc:\n        raise HTTPException(status_code=400, detail=str(exc))\n    return QueryResponse(answer=answer, sources=sources)",
+        "detail": "backend_1.app.api",
+        "documentation": {}
+    },
+    {
+        "label": "router",
+        "kind": 5,
+        "importPath": "backend_1.app.api",
+        "description": "backend_1.app.api",
+        "peekOfCode": "router = APIRouter(prefix=\"/v1\", dependencies=[Depends(require_api_key)])\n@router.get(\"/test-auth\", response_model=AuthTestResponse)\ndef test_auth() -> AuthTestResponse:\n    return AuthTestResponse(message=\"Authenticated!\")\n#  Accept one file + inject settings and RAG service automatically\n@router.post(\"/documents/upload\", response_model=UploadResponse)\nasync def upload_documents(\n    file: UploadFile = File(...),  # Single file \n    settings: Settings = Depends(get_settings),\n    rag: RagService = Depends(get_rag_service),",
+        "detail": "backend_1.app.api",
+        "documentation": {}
+    },
+    {
+        "label": "Settings",
+        "kind": 6,
+        "importPath": "backend_1.app.config",
+        "description": "backend_1.app.config",
+        "peekOfCode": "class Settings(BaseSettings):\n    model_config = SettingsConfigDict(env_file=\".env\", env_file_encoding=\"utf-8\")\n    app_env: str = \"local\"\n    app_api_key: str = Field(min_length=8)\n    database_url: str = Field(min_length=1)\n    # groq (chat model) - comma-separated list of keys for fallback/rotation\n    groq_api_keys: str = Field(min_length=1)\n    # groq_chat_model: str = \"llama-3.3-70b-versatile\"\n    groq_chat_model: str = \"openai/gpt-oss-120b\"\n    @property",
+        "detail": "backend_1.app.config",
+        "documentation": {}
+    },
+    {
+        "label": "get_settings",
+        "kind": 2,
+        "importPath": "backend_1.app.config",
+        "description": "backend_1.app.config",
+        "peekOfCode": "def get_settings() -> Settings:\n    settings = Settings()\n    settings.data_dir.mkdir(parents=True, exist_ok=True)\n    return settings",
+        "detail": "backend_1.app.config",
+        "documentation": {}
+    },
+    {
+        "label": "get_bm25_cache",
+        "kind": 2,
+        "importPath": "backend_1.app.dependencies",
+        "description": "backend_1.app.dependencies",
+        "peekOfCode": "def get_bm25_cache() -> BM25DocumentCache:\n    settings = get_settings()\n    return BM25DocumentCache(settings.data_dir / \"bm25_documents.jsonl\")\n@lru_cache\ndef get_document_store() -> DocumentStore:\n    settings = get_settings()\n    return DocumentStore(settings.database_url)\n@lru_cache\ndef get_hybrid_retriever() -> HybridRetriever:\n    settings = get_settings()",
+        "detail": "backend_1.app.dependencies",
+        "documentation": {}
+    },
+    {
+        "label": "get_document_store",
+        "kind": 2,
+        "importPath": "backend_1.app.dependencies",
+        "description": "backend_1.app.dependencies",
+        "peekOfCode": "def get_document_store() -> DocumentStore:\n    settings = get_settings()\n    return DocumentStore(settings.database_url)\n@lru_cache\ndef get_hybrid_retriever() -> HybridRetriever:\n    settings = get_settings()\n    configure_runtime(settings)\n    embeddings = build_embeddings(settings)\n    vector_store = build_vector_store(settings, embeddings)\n    return HybridRetriever(",
+        "detail": "backend_1.app.dependencies",
+        "documentation": {}
+    },
+    {
+        "label": "get_hybrid_retriever",
+        "kind": 2,
+        "importPath": "backend_1.app.dependencies",
+        "description": "backend_1.app.dependencies",
+        "peekOfCode": "def get_hybrid_retriever() -> HybridRetriever:\n    settings = get_settings()\n    configure_runtime(settings)\n    embeddings = build_embeddings(settings)\n    vector_store = build_vector_store(settings, embeddings)\n    return HybridRetriever(\n        settings=settings,\n        vector_store=vector_store,\n        bm25_cache=get_bm25_cache(),\n        document_store=get_document_store(),",
+        "detail": "backend_1.app.dependencies",
+        "documentation": {}
+    },
+    {
+        "label": "get_rag_service",
+        "kind": 2,
+        "importPath": "backend_1.app.dependencies",
+        "description": "backend_1.app.dependencies",
+        "peekOfCode": "def get_rag_service(settings: Settings = Depends(get_settings)) -> RagService:\n    configure_runtime(settings)\n    return RagService(\n        settings=settings,\n        retriever=get_hybrid_retriever(),\n        conversation_store=get_conversation_store(),\n    )\n#Conversation store dependency\n@lru_cache\ndef get_conversation_store() -> ConversationStore:",
+        "detail": "backend_1.app.dependencies",
+        "documentation": {}
+    },
+    {
+        "label": "get_conversation_store",
+        "kind": 2,
+        "importPath": "backend_1.app.dependencies",
+        "description": "backend_1.app.dependencies",
+        "peekOfCode": "def get_conversation_store() -> ConversationStore:\n    settings = get_settings()\n    return ConversationStore(settings.database_url)",
+        "detail": "backend_1.app.dependencies",
+        "documentation": {}
+    },
+    {
+        "label": "create_app",
+        "kind": 2,
+        "importPath": "backend_1.app.main",
+        "description": "backend_1.app.main",
+        "peekOfCode": "def create_app() -> FastAPI:\n    # Load settings (creates .data folder)\n    settings = get_settings()\n    app = FastAPI(\n        title=\"LangChain Production RAG\",\n        version=\"0.2.0\",\n        docs_url=\"/docs\",\n        redoc_url=\"/redoc\",\n    )\n    allowed_origins = [\"http://localhost:5173\", \"http://127.0.0.1:5173\"]",
+        "detail": "backend_1.app.main",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "backend_1.app.main",
+        "description": "backend_1.app.main",
+        "peekOfCode": "app = create_app()",
+        "detail": "backend_1.app.main",
+        "documentation": {}
+    },
+    {
+        "label": "configure_runtime",
+        "kind": 2,
+        "importPath": "backend_1.app.runtime",
+        "description": "backend_1.app.runtime",
+        "peekOfCode": "def configure_runtime(settings: Settings) -> None:\n    os.environ[\"GROQ_API_KEYS\"] = settings.groq_api_keys\n    os.environ[\"PINECONE_API_KEY\"] = settings.pinecone_api_key\n    os.environ[\"LANGSMITH_TRACING\"] = \"true\" if settings.langsmith_tracing else \"false\"\n    os.environ[\"LANGSMITH_PROJECT\"] = settings.langsmith_project\n    if settings.langsmith_api_key:\n        os.environ[\"LANGSMITH_API_KEY\"] = settings.langsmith_api_key",
+        "detail": "backend_1.app.runtime",
+        "documentation": {}
+    },
+    {
+        "label": "Source",
+        "kind": 6,
+        "importPath": "backend_1.app.schemas",
+        "description": "backend_1.app.schemas",
+        "peekOfCode": "class Source(BaseModel):\n    document_id: str\n    chunk_id: str\n    score: float\n    content: str\n    metadata: dict\nclass UploadedDocument(BaseModel):\n    document_id: str\n    filename: str\n    chunks_indexed: int",
+        "detail": "backend_1.app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "UploadedDocument",
+        "kind": 6,
+        "importPath": "backend_1.app.schemas",
+        "description": "backend_1.app.schemas",
+        "peekOfCode": "class UploadedDocument(BaseModel):\n    document_id: str\n    filename: str\n    chunks_indexed: int\nclass UploadResponse(BaseModel):\n    documents: list[UploadedDocument]\n    files_uploaded: int\n    chunks_indexed: int\nclass AuthTestResponse(BaseModel):\n    message: str",
+        "detail": "backend_1.app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "UploadResponse",
+        "kind": 6,
+        "importPath": "backend_1.app.schemas",
+        "description": "backend_1.app.schemas",
+        "peekOfCode": "class UploadResponse(BaseModel):\n    documents: list[UploadedDocument]\n    files_uploaded: int\n    chunks_indexed: int\nclass AuthTestResponse(BaseModel):\n    message: str\nclass QueryRequest(BaseModel):\n    question: str = Field(min_length=1, max_length=4000)\n    filters: dict | None = None\nclass ChatQueryRequest(QueryRequest):",
+        "detail": "backend_1.app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "AuthTestResponse",
+        "kind": 6,
+        "importPath": "backend_1.app.schemas",
+        "description": "backend_1.app.schemas",
+        "peekOfCode": "class AuthTestResponse(BaseModel):\n    message: str\nclass QueryRequest(BaseModel):\n    question: str = Field(min_length=1, max_length=4000)\n    filters: dict | None = None\nclass ChatQueryRequest(QueryRequest):\n    conversation_id: str = Field(min_length=1, max_length=120)\nclass QueryResponse(BaseModel):\n    answer: str\n    sources: list[Source]",
+        "detail": "backend_1.app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "QueryRequest",
+        "kind": 6,
+        "importPath": "backend_1.app.schemas",
+        "description": "backend_1.app.schemas",
+        "peekOfCode": "class QueryRequest(BaseModel):\n    question: str = Field(min_length=1, max_length=4000)\n    filters: dict | None = None\nclass ChatQueryRequest(QueryRequest):\n    conversation_id: str = Field(min_length=1, max_length=120)\nclass QueryResponse(BaseModel):\n    answer: str\n    sources: list[Source]\n    rewritten_question: str | None = None\nclass DeleteResponse(BaseModel):",
+        "detail": "backend_1.app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ChatQueryRequest",
+        "kind": 6,
+        "importPath": "backend_1.app.schemas",
+        "description": "backend_1.app.schemas",
+        "peekOfCode": "class ChatQueryRequest(QueryRequest):\n    conversation_id: str = Field(min_length=1, max_length=120)\nclass QueryResponse(BaseModel):\n    answer: str\n    sources: list[Source]\n    rewritten_question: str | None = None\nclass DeleteResponse(BaseModel):\n    document_id: str\n    deleted: bool\n# Sends a list of all uploaded files to the user.",
+        "detail": "backend_1.app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "QueryResponse",
+        "kind": 6,
+        "importPath": "backend_1.app.schemas",
+        "description": "backend_1.app.schemas",
+        "peekOfCode": "class QueryResponse(BaseModel):\n    answer: str\n    sources: list[Source]\n    rewritten_question: str | None = None\nclass DeleteResponse(BaseModel):\n    document_id: str\n    deleted: bool\n# Sends a list of all uploaded files to the user.\nclass ListDocumentsResponse(BaseModel):\n    documents: list[UploadedDocument]",
+        "detail": "backend_1.app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "DeleteResponse",
+        "kind": 6,
+        "importPath": "backend_1.app.schemas",
+        "description": "backend_1.app.schemas",
+        "peekOfCode": "class DeleteResponse(BaseModel):\n    document_id: str\n    deleted: bool\n# Sends a list of all uploaded files to the user.\nclass ListDocumentsResponse(BaseModel):\n    documents: list[UploadedDocument]\n    total: int\n# Represents one single chat in the sidebar list.\nclass ConversationSummary(BaseModel):\n    conversation_id: str",
+        "detail": "backend_1.app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ListDocumentsResponse",
+        "kind": 6,
+        "importPath": "backend_1.app.schemas",
+        "description": "backend_1.app.schemas",
+        "peekOfCode": "class ListDocumentsResponse(BaseModel):\n    documents: list[UploadedDocument]\n    total: int\n# Represents one single chat in the sidebar list.\nclass ConversationSummary(BaseModel):\n    conversation_id: str\n    title: str\n    last_message_at: str\n#  Sends the entire list of chats to the user's sidebar.\nclass ListConversationsResponse(BaseModel):",
+        "detail": "backend_1.app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ConversationSummary",
+        "kind": 6,
+        "importPath": "backend_1.app.schemas",
+        "description": "backend_1.app.schemas",
+        "peekOfCode": "class ConversationSummary(BaseModel):\n    conversation_id: str\n    title: str\n    last_message_at: str\n#  Sends the entire list of chats to the user's sidebar.\nclass ListConversationsResponse(BaseModel):\n    conversations: list[ConversationSummary]\n    total: int\n# Represents one single bubble in the chat window (\"user\" or \"assistant\").\nclass ConversationMessage(BaseModel):",
+        "detail": "backend_1.app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ListConversationsResponse",
+        "kind": 6,
+        "importPath": "backend_1.app.schemas",
+        "description": "backend_1.app.schemas",
+        "peekOfCode": "class ListConversationsResponse(BaseModel):\n    conversations: list[ConversationSummary]\n    total: int\n# Represents one single bubble in the chat window (\"user\" or \"assistant\").\nclass ConversationMessage(BaseModel):\n    role: str\n    content: str\n# Sends the full history of one specific chat when the user clicks on it.\nclass ConversationMessagesResponse(BaseModel):\n    conversation_id: str",
+        "detail": "backend_1.app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ConversationMessage",
+        "kind": 6,
+        "importPath": "backend_1.app.schemas",
+        "description": "backend_1.app.schemas",
+        "peekOfCode": "class ConversationMessage(BaseModel):\n    role: str\n    content: str\n# Sends the full history of one specific chat when the user clicks on it.\nclass ConversationMessagesResponse(BaseModel):\n    conversation_id: str\n    messages: list[ConversationMessage]\n# Confirms that a chat was successfully deleted.\nclass DeleteConversationResponse(BaseModel):\n    conversation_id: str",
+        "detail": "backend_1.app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ConversationMessagesResponse",
+        "kind": 6,
+        "importPath": "backend_1.app.schemas",
+        "description": "backend_1.app.schemas",
+        "peekOfCode": "class ConversationMessagesResponse(BaseModel):\n    conversation_id: str\n    messages: list[ConversationMessage]\n# Confirms that a chat was successfully deleted.\nclass DeleteConversationResponse(BaseModel):\n    conversation_id: str\n    deleted: bool",
+        "detail": "backend_1.app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "DeleteConversationResponse",
+        "kind": 6,
+        "importPath": "backend_1.app.schemas",
+        "description": "backend_1.app.schemas",
+        "peekOfCode": "class DeleteConversationResponse(BaseModel):\n    conversation_id: str\n    deleted: bool",
+        "detail": "backend_1.app.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "require_api_key",
+        "kind": 2,
+        "importPath": "backend_1.app.security",
+        "description": "backend_1.app.security",
+        "peekOfCode": "def require_api_key(\n    api_key: str | None = Security(api_key_header),\n    settings: Settings = Depends(get_settings),\n) -> None:\n    if not api_key or api_key != settings.app_api_key:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Invalid or missing API key.\",\n        )",
+        "detail": "backend_1.app.security",
+        "documentation": {}
+    },
+    {
+        "label": "api_key_header",
+        "kind": 5,
+        "importPath": "backend_1.app.security",
+        "description": "backend_1.app.security",
+        "peekOfCode": "api_key_header = APIKeyHeader(name=\"X-API-Key\", auto_error=False)\ndef require_api_key(\n    api_key: str | None = Security(api_key_header),\n    settings: Settings = Depends(get_settings),\n) -> None:\n    if not api_key or api_key != settings.app_api_key:\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Invalid or missing API key.\",\n        )",
+        "detail": "backend_1.app.security",
+        "documentation": {}
+    },
+    {
+        "label": "load_dataset",
+        "kind": 2,
+        "importPath": "backend_1.evals.run_evals",
+        "description": "backend_1.evals.run_evals",
+        "peekOfCode": "def load_dataset(path=\"evals/dataset.jsonl\"):\n    with open(path) as f:\n        return [json.loads(line) for line in f]\ndef keyword_overlap_score(answer: str, expected: str) -> float:\n    a = set(answer.lower().split())\n    e = set(expected.lower().split())\n    return len(a & e) / max(len(e), 1)\ndef run():\n    cases = load_dataset()\n    results = []",
+        "detail": "backend_1.evals.run_evals",
+        "documentation": {}
+    },
+    {
+        "label": "keyword_overlap_score",
+        "kind": 2,
+        "importPath": "backend_1.evals.run_evals",
+        "description": "backend_1.evals.run_evals",
+        "peekOfCode": "def keyword_overlap_score(answer: str, expected: str) -> float:\n    a = set(answer.lower().split())\n    e = set(expected.lower().split())\n    return len(a & e) / max(len(e), 1)\ndef run():\n    cases = load_dataset()\n    results = []\n    for case in cases:\n        resp = httpx.post(\n            API_URL,",
+        "detail": "backend_1.evals.run_evals",
+        "documentation": {}
+    },
+    {
+        "label": "run",
+        "kind": 2,
+        "importPath": "backend_1.evals.run_evals",
+        "description": "backend_1.evals.run_evals",
+        "peekOfCode": "def run():\n    cases = load_dataset()\n    results = []\n    for case in cases:\n        resp = httpx.post(\n            API_URL,\n            json={\"question\": case[\"question\"]},\n            headers={\"X-API-Key\": API_KEY},\n            timeout=30,\n        )",
+        "detail": "backend_1.evals.run_evals",
+        "documentation": {}
+    },
+    {
+        "label": "API_URL",
+        "kind": 5,
+        "importPath": "backend_1.evals.run_evals",
+        "description": "backend_1.evals.run_evals",
+        "peekOfCode": "API_URL = \"http://localhost:8000/v1/query\"\nAPI_KEY = \"your-api-key\"\ndef load_dataset(path=\"evals/dataset.jsonl\"):\n    with open(path) as f:\n        return [json.loads(line) for line in f]\ndef keyword_overlap_score(answer: str, expected: str) -> float:\n    a = set(answer.lower().split())\n    e = set(expected.lower().split())\n    return len(a & e) / max(len(e), 1)\ndef run():",
+        "detail": "backend_1.evals.run_evals",
+        "documentation": {}
+    },
+    {
+        "label": "API_KEY",
+        "kind": 5,
+        "importPath": "backend_1.evals.run_evals",
+        "description": "backend_1.evals.run_evals",
+        "peekOfCode": "API_KEY = \"your-api-key\"\ndef load_dataset(path=\"evals/dataset.jsonl\"):\n    with open(path) as f:\n        return [json.loads(line) for line in f]\ndef keyword_overlap_score(answer: str, expected: str) -> float:\n    a = set(answer.lower().split())\n    e = set(expected.lower().split())\n    return len(a & e) / max(len(e), 1)\ndef run():\n    cases = load_dataset()",
+        "detail": "backend_1.evals.run_evals",
+        "documentation": {}
+    }
+]

@@ -1,0 +1,2 @@
+{"question": "What is the refund policy?", "expected_answer": "Refunds are processed within 7 business days of request.", "must_cite": true}
+{"question": "Who is the CEO of Google?", "expected_answer": "I don't have that information in the uploaded documents.", "must_cite": false}

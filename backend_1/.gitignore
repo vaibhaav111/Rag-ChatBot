@@ -1,0 +1,65 @@
+# .env
+# .data/
+# .pytest_cache/
+# __pycache__/
+# *.pyc
+# .venv/
+# dist/
+# build/
+# *.egg-info/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Build / packaging
+dist/
+build/
+*.egg-info/
+
+# Local data
+.data/
+
+# Logs
+*.log
+logs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local virtual environment
+rag/
+
+.vscode/
+*.zip
