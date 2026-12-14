@@ -1,0 +1,1037 @@
+
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot AI Workspace</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cortex: {
+                            blue: '#3b82f6',
+                            blueLight: '#eff6ff',
+                            blueBg: '#eaf1fe',
+                            dark: '#0f172a',
+                            border: '#e2e8f0',
+                            sidebar: '#f8fafc',
+                            textMuted: '#64748b'
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 20px 40px -15px rgba(59, 130, 246, 0.08), 0 0 15px 0 rgba(0, 0, 0, 0.03)',
+                        'orb': '0 0 50px 10px rgba(59, 130, 246, 0.35)',
+                        'input': '0 10px 25px -5px rgba(59, 130, 246, 0.05), 0 0 10px 0 rgba(0, 0, 0, 0.02)',
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        // Apply saved theme before first paint (falls back to OS preference)
+        (function () {
+            let theme = null;
+            try { theme = localStorage.getItem('chatbot-theme'); } catch (e) {}
+            if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            if (theme === 'dark') document.documentElement.classList.add('dark');
+        })();
+    </script>
+    <style>
+        /* Custom scrollbar for chat history */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Gradient background blur accent circles — blue only */
+        .bg-glow-1 {
+            background: radial-gradient(circle, rgba(147, 197, 253, 0.6) 0%, rgba(219, 234, 254, 0.2) 70%, transparent 100%);
+        }
+        .bg-glow-2 {
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.5) 0%, rgba(191, 219, 254, 0.2) 70%, transparent 100%);
+        }
+
+        /* Orb Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-8px) scale(1.02); }
+        }
+        .animate-orb {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* 3D Orb Effect — blue gradient */
+        .orb-graphic {
+            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #93c5fd 30%, #3b82f6 65%, #1e3a8a 100%);
+            box-shadow:
+                inset -10px -10px 25px rgba(30, 58, 138, 0.5),
+                inset 10px 10px 20px rgba(255, 255, 255, 0.9),
+                0 15px 35px rgba(59, 130, 246, 0.35);
+        }
+
+        /* Custom pulsing voice button */
+        .mic-pulse {
+            position: relative;
+        }
+        .mic-pulse::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.3);
+            z-index: 0;
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 0; }
+            100% { transform: scale(0.95); opacity: 0; }
+        }
+
+        /* Full-screen chat mode overrides */
+        body.chat-active {
+            overflow: hidden;
+        }
+        body.chat-active .main-content-area {
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            justify-content: flex-start !important;
+            max-width: 100% !important;
+        }
+        /* Lock layout so only the chat stream scrolls, prompt stays pinned at bottom */
+        body.chat-active main {
+            overflow: hidden !important;
+        }
+        body.chat-active .main-content-area {
+            min-height: 0;
+            overflow: hidden;
+        }
+        body.chat-active #chat-fullscreen-wrapper {
+            min-height: 0;
+        }
+        /* Hide scrollbar on the chat stream (navigation via query rail instead) */
+        #chat-stream-container {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        #chat-stream-container::-webkit-scrollbar {
+            display: none;
+        }
+        body.chat-active #chat-stream-container {
+            position: relative;
+        }
+
+        /* Right-side query navigation rail */
+        #query-rail {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 30;
+            display: none;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+            /* 20 markers visible: 20 x 10px + 19 x 10px gap + 16px padding */
+            max-height: min(406px, 65vh);
+            padding: 8px 4px;
+            overflow-y: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        #query-rail::-webkit-scrollbar {
+            display: none;
+        }
+        /* Fade edges to hint there are more markers above / below */
+        #query-rail.fade-top {
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
+                    mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
+        }
+        #query-rail.fade-bottom {
+            -webkit-mask-image: linear-gradient(to top, transparent 0, #000 36px);
+                    mask-image: linear-gradient(to top, transparent 0, #000 36px);
+        }
+        #query-rail.fade-top.fade-bottom {
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%);
+                    mask-image: linear-gradient(to bottom, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%);
+        }
+        body.chat-active #query-rail.has-items {
+            display: flex;
+        }
+        .rail-marker {
+            flex-shrink: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            width: 28px;
+            height: 10px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        .rail-marker .dash {
+            display: block;
+            width: 12px;
+            height: 3px;
+            border-radius: 2px;
+            background: #cbd5e1;
+            transition: all 0.2s ease;
+        }
+        .rail-marker:hover .dash {
+            width: 18px;
+            background: #64748b;
+        }
+        .rail-marker.active .dash {
+            width: 22px;
+            background: #2563eb;
+        }
+        /* Shared tooltip (lives outside the scrolling rail so it isn't clipped) */
+        #rail-tip {
+            position: absolute;
+            right: 50px;
+            top: 0;
+            z-index: 31;
+            transform: translateY(-50%);
+            white-space: nowrap;
+            max-width: 260px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background: #0f172a;
+            color: #fff;
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.15s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        #rail-tip.show {
+            opacity: 1;
+        }
+
+        /* Free vertical space for the conversation while chatting */
+        body.chat-active footer {
+            display: none !important;
+        }
+        body.chat-active header {
+            padding-top: 0.6rem;
+            padding-bottom: 0.6rem;
+        }
+        body.chat-active .prompt-box {
+            margin-bottom: 0 !important;
+            padding: 0.5rem 0.75rem !important;
+            border-radius: 1rem !important;
+        }
+        body.chat-active .prompt-footer {
+            display: none !important;
+        }
+        body.chat-active #prompt-input {
+            height: 2.75rem;
+            padding: 0.6rem 0.5rem;
+        }
+
+        /* Readability of messages */
+        body.chat-active .chat-scroll-inner {
+            gap: 1.75rem !important;
+            padding-top: 2rem !important;
+            padding-bottom: 1.5rem !important;
+        }
+        .msg-bubble {
+            font-size: 15px;
+            line-height: 1.7;
+            padding: 0.9rem 1.15rem !important;
+        }
+        /* User query box: soft blue tint matching the UI */
+        .user-bubble {
+            background: linear-gradient(135deg, #eff6ff 0%, #e3edfc 100%);
+            border: 1px solid #cfe0fb;
+            color: #1e293b;
+            box-shadow: 0 4px 14px -6px rgba(59, 130, 246, 0.18);
+        }
+        html.dark .user-bubble {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.18) 0%, rgba(59, 130, 246, 0.10) 100%);
+            border-color: rgba(59, 130, 246, 0.35);
+            color: #e2e8f0;
+            box-shadow: none;
+        }
+
+        /* AI replies: plain text, no box */
+        .ai-text {
+            font-size: 15px;
+            line-height: 1.75;
+            padding-top: 0.15rem;
+        }
+        .msg-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 0.3rem;
+        }
+        body.chat-active .welcome-orb {
+            display: none !important;
+        }
+        body.chat-active #suggestion-cards {
+            display: none !important;
+        }
+        body.chat-active #chat-stream-container {
+            display: flex !important;
+            flex-direction: column;
+            flex: 1;
+            width: 100%;
+            max-width: 100% !important;
+            padding: 0 1rem;
+            overflow-y: auto;
+            min-height: 0;
+            max-height: none;
+            margin-bottom: 0;
+        }
+        body.chat-active .prompt-wrapper {
+            flex-shrink: 0;
+            width: 100%;
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: 0.75rem 1rem 1rem 1rem;
+        }
+        body.chat-active .chat-scroll-inner {
+            width: 100%;
+            max-width: 72rem;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1.5rem 0 0.5rem 0;
+        }
+        /* Keep the chat stream scrollable and full height */
+        #chat-stream-container {
+            transition: all 0.2s ease;
+        }
+        #chat-stream-container .chat-scroll-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* ===================== THEME TOGGLE ICONS ===================== */
+        .theme-icon-sun { display: none; }
+        html.dark .theme-icon-sun { display: inline-flex; }
+        html.dark .theme-icon-moon { display: none; }
+
+        /* ===================== DARK THEME ===================== */
+        html.dark { color-scheme: dark; }
+        html.dark body { background-color: #0b1220; color: #e2e8f0; }
+        html.dark .bg-glow-1,
+        html.dark .bg-glow-2 { opacity: 0.25; }
+        html.dark .bg-white\/90 { background-color: rgba(11, 18, 32, 0.92); }
+
+        /* Sidebar */
+        html.dark #sidebar {
+            background-image: linear-gradient(to bottom, #0f172a, #111a2e, #13203a);
+            border-color: #1e293b;
+        }
+        html.dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; }
+        html.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* Main area + header */
+        html.dark main {
+            background-image: linear-gradient(to bottom, #0f172a, #0f1a30, #13213d);
+        }
+        html.dark header { background-color: rgba(15, 23, 42, 0.6); border-color: #1e293b; }
+        html.dark footer { border-color: #1e293b; }
+
+        /* Text */
+        html.dark .text-slate-900,
+        html.dark .text-slate-800 { color: #f1f5f9; }
+        html.dark .text-slate-700 { color: #cbd5e1; }
+        html.dark .text-slate-600,
+        html.dark .text-slate-500 { color: #94a3b8; }
+        html.dark .hover\:text-slate-600:hover,
+        html.dark .hover\:text-slate-800:hover { color: #e2e8f0; }
+        html.dark .hover\:text-blue-700:hover { color: #93c5fd; }
+        html.dark .text-blue-600 { color: #60a5fa; }
+        html.dark .group:hover .group-hover\:text-blue-600 { color: #60a5fa; }
+
+        /* Surfaces */
+        html.dark .bg-white { background-color: #1e293b; }
+        html.dark .bg-white\/70,
+        html.dark .bg-white\/80 { background-color: rgba(30, 41, 59, 0.7); }
+        html.dark .hover\:bg-white:hover { background-color: #1e293b; }
+        html.dark .bg-slate-100\/80,
+        html.dark .bg-slate-50\/50 { background-color: rgba(255, 255, 255, 0.06); }
+        html.dark .hover\:bg-slate-100:hover,
+        html.dark .hover\:bg-slate-200\/60:hover { background-color: rgba(255, 255, 255, 0.08); }
+        html.dark .hover\:bg-blue-100\/60:hover { background-color: rgba(59, 130, 246, 0.15); }
+        html.dark .bg-blue-100 { background-color: rgba(59, 130, 246, 0.2); }
+        html.dark .text-blue-700 { color: #bfdbfe; }
+        html.dark .bg-blue-50 { background-color: rgba(59, 130, 246, 0.12); }
+        html.dark .hover\:bg-blue-100:hover { background-color: rgba(59, 130, 246, 0.22); }
+        html.dark .group:hover .group-hover\:bg-blue-50 { background-color: rgba(59, 130, 246, 0.15); }
+
+        /* Dark buttons (New chat, Upgrade) would disappear on dark bg — make them blue */
+        html.dark .bg-\[\#111827\] { background-color: #2563eb; }
+        html.dark .hover\:bg-black:hover { background-color: #1d4ed8; }
+
+        /* Borders */
+        html.dark .border-slate-100,
+        html.dark .border-slate-100\/60,
+        html.dark .border-slate-100\/40,
+        html.dark .border-slate-200,
+        html.dark .border-slate-200\/80,
+        html.dark .border-blue-100,
+        html.dark .border-blue-100\/80 { border-color: #334155; }
+        html.dark .border-blue-200\/60 { border-color: rgba(59, 130, 246, 0.35); }
+        html.dark .hover\:border-blue-200\/80:hover { border-color: rgba(59, 130, 246, 0.45); }
+
+        /* Query rail */
+        html.dark .rail-marker .dash { background: #475569; }
+        html.dark .rail-marker:hover .dash { background: #94a3b8; }
+        html.dark .rail-marker.active .dash { background: #3b82f6; }
+        html.dark #rail-tip { background: #1e293b; border: 1px solid #334155; }
+
+        /* Smooth color change when switching themes */
+        body, aside, main, header, .prompt-box, .msg-bubble, .suggestion-card {
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+    </style>
+</head>
+<body class="h-full bg-[#e4eefb] font-sans antialiased text-slate-800 flex items-center justify-center select-none overflow-hidden">
+
+    <!-- Background Ambient Glow Accents -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none -z-10">
+        <div class="absolute -top-24 -left-24 w-[600px] h-[600px] bg-glow-1 blur-3xl rounded-full"></div>
+        <div class="absolute -bottom-24 -right-24 w-[700px] h-[700px] bg-glow-2 blur-3xl rounded-full"></div>
+    </div>
+
+    <!-- Main Outer Window Container (Full Screen 100vw / 100vh canvas) -->
+    <div class="w-full h-full bg-white/90 backdrop-blur-xl flex overflow-hidden transition-all duration-300">
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="w-[280px] bg-gradient-to-b from-[#f5f9ff] via-[#eef4fe] to-[#e3edfc] border-r border-blue-100 flex flex-col justify-between shrink-0 transition-all duration-300 relative z-20">
+            <!-- Sidebar Header & Nav Top Section -->
+            <div class="p-4 flex flex-col gap-4 overflow-hidden">
+                <!-- App Header -->
+                <div class="flex items-center justify-between px-1">
+                    <div class="flex items-center gap-2.5 cursor-pointer">
+                        <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-blue-600 to-blue-400 flex items-center justify-center text-white shadow-sm">
+                            <i data-lucide="sparkles" class="w-4 h-4 fill-white/20"></i>
+                        </div>
+                        <span class="font-bold text-slate-800 text-lg tracking-tight">Chatbot</span>
+                    </div>
+                    <button id="toggle-sidebar" class="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors" title="Toggle Sidebar (⌘B)">
+                        <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- New Chat Button -->
+                <button id="btn-new-chat" class="w-full bg-[#111827] hover:bg-black text-white font-medium py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-sm active:scale-[0.98]">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span class="text-sm">New chat</span>
+                </button>
+
+                <!-- Search Input -->
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" placeholder="Search" class="w-full bg-white/80 border border-blue-100 text-xs rounded-xl pl-9 pr-8 py-2.5 text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-400/50 transition-all">
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 bg-white/80 border border-slate-200 px-1.5 py-0.5 rounded font-mono shadow-2xs">⌘</span>
+                </div>
+
+                <!-- Core Navigation -->
+                <nav class="space-y-0.5">
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-blue-100/60 hover:text-blue-700 rounded-xl transition-colors">
+                        <i data-lucide="compass" class="w-4 h-4 text-slate-500"></i>
+                        Explore
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-blue-100/60 hover:text-blue-700 rounded-xl transition-colors">
+                        <i data-lucide="book-open" class="w-4 h-4 text-slate-500"></i>
+                        Library
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-blue-100/60 hover:text-blue-700 rounded-xl transition-colors">
+                        <i data-lucide="folder" class="w-4 h-4 text-slate-500"></i>
+                        Files
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-blue-100/60 hover:text-blue-700 rounded-xl transition-colors">
+                        <i data-lucide="history" class="w-4 h-4 text-slate-500"></i>
+                        History
+                    </a>
+                </nav>
+
+                <!-- Chat History Sections -->
+                <div class="mt-2 space-y-4 overflow-y-auto max-h-[calc(100vh-380px)] custom-scrollbar pr-1">
+                    <!-- Today -->
+                    <div>
+                        <h4 class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider px-3 mb-1.5">Today</h4>
+                        <div class="space-y-0.5">
+                            <button class="chat-history-item w-full text-left px-3 py-1.5 text-xs text-slate-600 hover:bg-blue-100/60 rounded-lg truncate transition-colors block">
+                                Create a detailed 7-day sprint plan f...
+                            </button>
+                            <button class="chat-history-item w-full text-left px-3 py-1.5 text-xs text-slate-600 hover:bg-blue-100/60 rounded-lg truncate transition-colors block">
+                                Draft a concise email to stakeholder...
+                            </button>
+                            <button class="chat-history-item w-full text-left px-3 py-1.5 text-xs text-slate-600 hover:bg-blue-100/60 rounded-lg truncate transition-colors block">
+                                Analyze the 'Eisenhower Matrix' an...
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Yesterday -->
+                    <div>
+                        <h4 class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider px-3 mb-1.5">Yesterday</h4>
+                        <div class="space-y-0.5">
+                            <button class="chat-history-item w-full text-left px-3 py-1.5 text-xs text-slate-600 hover:bg-blue-100/60 rounded-lg truncate transition-colors block">
+                                Summarize the main differences be...
+                            </button>
+                            <button class="chat-history-item w-full text-left px-3 py-1.5 text-xs text-slate-600 hover:bg-blue-100/60 rounded-lg truncate transition-colors block">
+                                I need to negotiate an extension for ...
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 7 days -->
+                    <div>
+                        <h4 class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider px-3 mb-1.5">7 days</h4>
+                        <div class="space-y-0.5">
+                            <button class="chat-history-item w-full text-left px-3 py-1.5 text-xs text-slate-600 hover:bg-blue-100/60 rounded-lg truncate transition-colors block">
+                                Generate 5 effective morning habits...
+                            </button>
+                            <button class="chat-history-item w-full text-left px-3 py-1.5 text-xs text-slate-600 hover:bg-blue-100/60 rounded-lg truncate transition-colors block">
+                                As a non-technical PM, list 5 crucial...
+                            </button>
+                            <button class="chat-history-item w-full text-left px-3 py-1.5 text-xs text-slate-600 hover:bg-blue-100/60 rounded-lg truncate transition-colors block">
+                                Help me allocate 8 hours tomorrow:...
+                            </button>
+                            <button class="chat-history-item w-full text-left px-3 py-1.5 text-xs text-slate-600 hover:bg-blue-100/60 rounded-lg truncate transition-colors block">
+                                We need a creative name for our ne...
+                            </button>
+                            <button class="chat-history-item w-full text-left px-3 py-1.5 text-xs text-slate-600 hover:bg-blue-100/60 rounded-lg truncate transition-colors block">
+                                Write a 100-word positive feedback...
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Profile Bottom Bar -->
+            <div class="p-3 border-t border-blue-100">
+                <div class="flex items-center justify-between p-2 rounded-xl bg-white/70 border border-blue-100/80 hover:bg-white transition-colors group">
+                    <div class="flex items-center gap-2.5 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Emerson Sterling" class="w-8 h-8 rounded-full object-cover border border-blue-200">
+                        <div class="flex flex-col truncate">
+                            <span class="text-xs font-semibold text-slate-800 leading-tight truncate">Emerson Sterling</span>
+                            <span class="text-[10px] text-slate-400 truncate">sterlingr@gmail.com</span>
+                        </div>
+                    </div>
+                    <button class="text-slate-400 hover:text-slate-600 p-1 rounded-lg transition-colors shrink-0">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE (Full Viewport) -->
+        <main class="flex-1 flex flex-col justify-between bg-gradient-to-b from-white via-[#f7fafe] to-[#eaf1fe] relative overflow-y-auto">
+
+            <!-- Top Navigation Bar -->
+            <header class="flex items-center justify-between px-6 py-4 border-b border-slate-100/60 sticky top-0 bg-white/40 backdrop-blur-md z-10">
+                <!-- Dropdown Badge -->
+                <div class="flex items-center gap-2">
+                    <button id="sidebar-expand-btn" class="hidden p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors mr-1">
+                        <i data-lucide="panel-left" class="w-4 h-4"></i>
+                    </button>
+                    <button class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100/80 hover:bg-slate-200/60 transition-colors text-xs font-semibold text-slate-700">
+                        <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-blue-600 to-blue-400 flex items-center justify-center text-white">
+                            <i data-lucide="sparkles" class="w-2.5 h-2.5"></i>
+                        </div>
+                        <span>Chatbot</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+                    </button>
+                </div>
+
+                <!-- Top Right Actions -->
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors" title="Toggle light / dark theme" aria-label="Toggle light / dark theme">
+                        <span class="theme-icon-moon"><i data-lucide="moon" class="w-4 h-4"></i></span>
+                        <span class="theme-icon-sun"><i data-lucide="sun" class="w-4 h-4"></i></span>
+                    </button>
+                    <button class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors">
+                        <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                    </button>
+                    <button class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors">
+                        <i data-lucide="link-2" class="w-4 h-4"></i>
+                    </button>
+                    <button class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 rounded-lg transition-colors border border-slate-200/80 bg-white">
+                        <i data-lucide="download" class="w-3.5 h-3.5 text-slate-500"></i>
+                        <span>Export chat</span>
+                    </button>
+                    <button class="bg-[#111827] hover:bg-black text-white text-xs font-medium px-4 py-1.5 rounded-full transition-all shadow-xs active:scale-95">
+                        Upgrade
+                    </button>
+                </div>
+            </header>
+
+            <!-- Right-side query navigation rail (one marker per user query) -->
+            <nav id="query-rail" aria-label="Jump to query"></nav>
+            <div id="rail-tip" aria-hidden="true"></div>
+
+            <!-- Main Content Area (Centered) -->
+            <div class="flex-1 flex flex-col items-center justify-center px-4 py-6 max-w-4xl mx-auto w-full z-0 main-content-area">
+
+                <!-- Full-screen chat state: chat stream + prompt at bottom -->
+                <div class="w-full h-full flex flex-col items-center justify-between transition-all duration-200" id="chat-fullscreen-wrapper">
+
+                    <!-- Central Orb Header (hidden in chat mode) -->
+                    <div class="flex flex-col items-center text-center mb-8 welcome-orb">
+                        <!-- Glow Graphic (static, no animation) -->
+                        <div class="w-24 h-24 rounded-full orb-graphic mb-6 relative">
+                            <div class="absolute inset-0 rounded-full bg-blue-400/20 blur-xl"></div>
+                        </div>
+
+                        <h2 class="text-2xl sm:text-3xl font-medium text-blue-400 mb-1 tracking-tight">Hello, Username</h2>
+                        <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">How can I assist you today?</h1>
+                    </div>
+
+                    <!-- Chat Messages Stream Container (hidden initially, becomes full screen) -->
+                    <div id="chat-stream-container" class="w-full max-w-2xl hidden mb-6 space-y-4">
+                        <!-- Messages are appended here by JS and kept until page refresh / New chat -->
+                        <div id="chat-messages" class="chat-scroll-inner"></div>
+                    </div>
+
+                    <!-- Prompt Container (fixed at bottom in chat mode) -->
+                    <div class="w-full max-w-2xl prompt-wrapper">
+                        <div class="prompt-box w-full bg-white rounded-3xl border border-blue-100/80 shadow-input p-3 mb-6 transition-all focus-within:ring-2 focus-within:ring-blue-300 focus-within:border-blue-300">
+                            <!-- Textarea Input -->
+                            <textarea id="prompt-input" rows="2" placeholder="Ask me anything..." class="w-full resize-none border-0 focus:ring-0 text-slate-800 placeholder-slate-400 text-sm p-3 focus:outline-none bg-transparent"></textarea>
+
+                            <!-- Prompt Box Inner Toolbar Upper -->
+                            <div class="flex items-center justify-between pt-2 pb-1 px-1">
+                                <!-- Left Tools -->
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <button id="btn-deeper-research" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors text-xs font-medium border border-blue-200/60">
+                                        <i data-lucide="atom" class="w-3.5 h-3.5"></i>
+                                        Deeper Research
+                                    </button>
+                                    <button class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors" title="Attach Image">
+                                        <i data-lucide="image" class="w-4 h-4"></i>
+                                    </button>
+                                    <button class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors" title="Brainstorm">
+                                        <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Right Actions -->
+                                <div class="flex items-center gap-1">
+                                    <button class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors" title="Code/Model">
+                                        <i data-lucide="cpu" class="w-4 h-4"></i>
+                                    </button>
+                                    <button class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors" title="Web Search">
+                                        <i data-lucide="globe" class="w-4 h-4"></i>
+                                    </button>
+                                    <!-- Microphone Button -->
+                                    <div class="mic-pulse ml-1">
+                                        <button id="mic-btn" class="w-8 h-8 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-md transition-transform active:scale-95 relative z-10">
+                                            <i data-lucide="mic" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Prompt Box Footer Ribbon -->
+                            <div class="prompt-footer flex items-center justify-between border-t border-slate-100 pt-2.5 px-2 mt-1">
+                                <button class="flex items-center gap-1.5 text-xs text-slate-700 hover:text-blue-600 font-medium transition-colors">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blue-500"></i>
+                                    Saved prompts
+                                </button>
+
+                                <button class="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors border border-slate-200/80 bg-slate-50/50">
+                                    <i data-lucide="paperclip" class="w-3.5 h-3.5 text-slate-400"></i>
+                                    Attach file
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prompt Suggestion Cards Grid (hidden in chat mode) -->
+                    <div id="suggestion-cards" class="grid grid-cols-1 md:grid-cols-3 gap-3 w-full max-w-2xl">
+                        <!-- Card 1 -->
+                        <div class="suggestion-card bg-white/70 hover:bg-white border border-slate-100 hover:border-blue-200/80 p-4 rounded-2xl shadow-xs hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between">
+                            <div>
+                                <div class="w-8 h-8 rounded-lg bg-slate-100/80 group-hover:bg-blue-50 flex items-center justify-center text-slate-600 group-hover:text-blue-600 transition-colors mb-3">
+                                    <i data-lucide="pie-chart" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="font-semibold text-slate-800 text-xs mb-1">Synthesize Data</h3>
+                                <p class="text-[11px] text-slate-400 leading-normal">Turn my meeting notes into 5 key bullet points for the team.</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="suggestion-card bg-white/70 hover:bg-white border border-slate-100 hover:border-blue-200/80 p-4 rounded-2xl shadow-xs hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between">
+                            <div>
+                                <div class="w-8 h-8 rounded-lg bg-slate-100/80 group-hover:bg-blue-50 flex items-center justify-center text-slate-600 group-hover:text-blue-600 transition-colors mb-3">
+                                    <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="font-semibold text-slate-800 text-xs mb-1">Creative Brainstorm</h3>
+                                <p class="text-[11px] text-slate-400 leading-normal">Generate 3 taglines for a new sustainable fashion brand.</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="suggestion-card bg-white/70 hover:bg-white border border-slate-100 hover:border-blue-200/80 p-4 rounded-2xl shadow-xs hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between">
+                            <div>
+                                <div class="w-8 h-8 rounded-lg bg-slate-100/80 group-hover:bg-blue-50 flex items-center justify-center text-slate-600 group-hover:text-blue-600 transition-colors mb-3">
+                                    <i data-lucide="hammer" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="font-semibold text-slate-800 text-xs mb-1">Check Facts</h3>
+                                <p class="text-[11px] text-slate-400 leading-normal">Compare key differences between GDPR and CCPA.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Footer Toolbar & Attribution -->
+            <footer class="px-6 py-3 flex flex-col sm:flex-row items-center justify-between text-slate-400 text-[11px] gap-2 border-t border-slate-100/40">
+                <div></div>
+                <!-- Bottom Right Floating Utility Icons -->
+                <div class="flex items-center gap-2">
+                    <button class="w-7 h-7 rounded-full border border-slate-200 bg-white text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors shadow-2xs" title="Language/Translate">
+                        <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button class="w-7 h-7 rounded-full border border-slate-200 bg-white text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors shadow-2xs" title="Help & Support">
+                        <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- JavaScript Logic & Interactivity -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Light / Dark theme toggle (remembered across refreshes)
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('chatbot-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+
+        // Elements
+        const sidebar = document.getElementById('sidebar');
+        const toggleSidebarBtn = document.getElementById('toggle-sidebar');
+        const sidebarExpandBtn = document.getElementById('sidebar-expand-btn');
+        const promptInput = document.getElementById('prompt-input');
+        const btnNewChat = document.getElementById('btn-new-chat');
+        const chatStreamContainer = document.getElementById('chat-stream-container');
+        const chatMessages = document.getElementById('chat-messages');
+        const suggestionCards = document.querySelectorAll('.suggestion-card');
+        const micBtn = document.getElementById('mic-btn');
+        const btnDeeperResearch = document.getElementById('btn-deeper-research');
+        const body = document.body;
+
+        // Sidebar Collapse/Expand Toggle
+        function toggleSidebar() {
+            sidebar.classList.toggle('-ml-[280px]');
+            sidebarExpandBtn.classList.toggle('hidden');
+        }
+
+        toggleSidebarBtn.addEventListener('click', toggleSidebar);
+        sidebarExpandBtn.addEventListener('click', toggleSidebar);
+
+        // Shortcut for Sidebar toggle (Cmd/Ctrl + B)
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') {
+                e.preventDefault();
+                toggleSidebar();
+            }
+        });
+
+        // Click suggestion card to fill input
+        suggestionCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const promptText = card.querySelector('p').textContent;
+                promptInput.value = promptText;
+                promptInput.focus();
+            });
+        });
+
+        // Chat History item selection highlight
+        document.querySelectorAll('.chat-history-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.chat-history-item').forEach(i => i.classList.remove('bg-blue-100', 'font-medium', 'text-blue-700'));
+                this.classList.add('bg-blue-100', 'font-medium', 'text-blue-700');
+            });
+        });
+
+        // --- FULL SCREEN CHAT MODE ---
+        function enterChatMode() {
+            body.classList.add('chat-active');
+            // ensure chat container is visible
+            chatStreamContainer.classList.remove('hidden');
+            // scroll main content area to top so chat stream is visible
+            const mainContent = document.querySelector('.main-content-area');
+            if (mainContent) mainContent.scrollTop = 0;
+            // scroll chat container to bottom
+            setTimeout(() => {
+                chatStreamContainer.scrollTop = chatStreamContainer.scrollHeight;
+            }, 50);
+        }
+
+        function exitChatMode() {
+            body.classList.remove('chat-active');
+            // ensure chat container is hidden (reset on new chat)
+            chatStreamContainer.classList.add('hidden');
+        }
+
+        // Send Message logic on Enter press
+        promptInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                const query = promptInput.value.trim();
+                if (query) {
+                    // if not in chat mode, enter it
+                    if (!body.classList.contains('chat-active')) {
+                        enterChatMode();
+                    }
+                    sendQuery(query);
+                }
+            }
+        });
+
+        // --- CONVERSATION (kept in memory until refresh / New chat) ---
+        let activeStreams = [];
+
+        // Only auto-scroll if the user is already near the bottom,
+        // so scrolling up to read older messages isn't interrupted.
+        function isNearBottom() {
+            return chatStreamContainer.scrollHeight - chatStreamContainer.scrollTop - chatStreamContainer.clientHeight < 80;
+        }
+        function scrollToBottom() {
+            chatStreamContainer.scrollTop = chatStreamContainer.scrollHeight;
+        }
+
+        // --- QUERY NAVIGATION RAIL ---
+        const queryRail = document.getElementById('query-rail');
+        let queryRows = [];
+
+        function addRailMarker(row, text) {
+            const marker = document.createElement('button');
+            marker.className = 'rail-marker';
+            marker.setAttribute('aria-label', text);
+            marker.innerHTML = '<span class="dash"></span>';
+            marker.addEventListener('click', () => {
+                chatStreamContainer.scrollTo({ top: row.offsetTop - 16, behavior: 'smooth' });
+            });
+            marker.addEventListener('mouseenter', () => showRailTip(marker, text));
+            marker.addEventListener('mouseleave', hideRailTip);
+            queryRail.appendChild(marker);
+            queryRail.classList.add('has-items');
+        }
+
+        // Tooltip positioned next to the hovered marker
+        const railTip = document.getElementById('rail-tip');
+        const mainEl = document.querySelector('main');
+        function showRailTip(marker, text) {
+            const m = marker.getBoundingClientRect();
+            const p = mainEl.getBoundingClientRect();
+            railTip.textContent = text;
+            railTip.style.top = (m.top + m.height / 2 - p.top) + 'px';
+            railTip.classList.add('show');
+        }
+        function hideRailTip() {
+            railTip.classList.remove('show');
+        }
+
+        // Show fade at the top / bottom when markers are hidden in that direction
+        function updateRailFade() {
+            const hiddenAbove = queryRail.scrollTop > 2;
+            const hiddenBelow = queryRail.scrollTop + queryRail.clientHeight < queryRail.scrollHeight - 2;
+            queryRail.classList.toggle('fade-top', hiddenAbove);
+            queryRail.classList.toggle('fade-bottom', hiddenBelow);
+        }
+        queryRail.addEventListener('scroll', () => { hideRailTip(); updateRailFade(); });
+
+        // Keep the active marker inside the visible 20-marker window
+        function keepMarkerInView(marker) {
+            const pad = 12;
+            const top = marker.offsetTop;
+            const bottom = top + marker.offsetHeight;
+            if (top - pad < queryRail.scrollTop) {
+                queryRail.scrollTop = top - pad;
+            } else if (bottom + pad > queryRail.scrollTop + queryRail.clientHeight) {
+                queryRail.scrollTop = bottom + pad - queryRail.clientHeight;
+            }
+            updateRailFade();
+        }
+
+        // Highlight the marker of the query currently being read
+        function updateActiveMarker() {
+            const markers = queryRail.querySelectorAll('.rail-marker');
+            if (!markers.length) return;
+            const viewTop = chatStreamContainer.scrollTop + chatStreamContainer.clientHeight * 0.35;
+            let active = 0;
+            queryRows.forEach((row, i) => {
+                if (row.offsetTop <= viewTop) active = i;
+            });
+            // At the very bottom, the last query is always active
+            if (isNearBottom()) active = queryRows.length - 1;
+            markers.forEach((m, i) => m.classList.toggle('active', i === active));
+            keepMarkerInView(markers[active]);
+        }
+        chatStreamContainer.addEventListener('scroll', updateActiveMarker);
+
+        function addUserMessage(text) {
+            const row = document.createElement('div');
+            row.className = 'flex flex-col items-end';
+            queryRows.push(row);
+            addRailMarker(row, text);
+            row.innerHTML = '<div class="msg-label">You</div>';
+            const bubble = document.createElement('div');
+            bubble.className = 'msg-bubble user-bubble rounded-[6px] max-w-[80%] whitespace-pre-line break-words';
+            bubble.textContent = text;
+            row.appendChild(bubble);
+            chatMessages.appendChild(row);
+        }
+
+        function addAiMessage() {
+            const row = document.createElement('div');
+            row.className = 'flex items-start gap-3';
+            row.innerHTML = `
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-blue-400 flex items-center justify-center text-white shrink-0 mt-5">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </div>
+                <div class="flex flex-col min-w-0 flex-1">
+                    <div class="msg-label">Chatbot</div>
+                    <div class="ai-bubble ai-text text-slate-800 whitespace-pre-line break-words">
+                        <span class="inline-block w-2 h-4 bg-blue-500 animate-pulse"></span>
+                    </div>
+                </div>`;
+            chatMessages.appendChild(row);
+            lucide.createIcons();
+            return row.querySelector('.ai-bubble');
+        }
+
+        // Random dummy replies
+        const openers = [
+            'Sure thing!', 'Great question.', 'Interesting!', 'Here is my take.',
+            'Got it.', 'Let me break that down.', 'Absolutely.', 'Good point.'
+        ];
+        const bodies = [
+            '1. Start by defining the goal clearly.\n2. Break the work into small, testable steps.\n3. Review the results and iterate.',
+            '• Key idea: keep things simple before optimizing.\n• Watch out for edge cases early.\n• Document decisions as you go.',
+            'The short answer is: it depends on your constraints. If speed matters most, go with the simpler approach. If accuracy matters most, invest in the more thorough one.',
+            'I looked at this from a few angles:\n\n– Performance: looks reasonable.\n– Maintainability: could be improved with clearer naming.\n– Risk: low, as long as inputs are validated.',
+            'Think of it like routing traces on a PCB — the shortest path is not always the best one. Clearance, layer changes and signal integrity all matter.',
+            'Here are three quick ideas:\n\n1. Prototype it fast.\n2. Get feedback from one real user.\n3. Polish only what people actually use.',
+            'Honestly, there is no single right answer here. Try both options on a small sample and compare the outcomes.',
+            'Summary:\n• What you asked is doable.\n• It will take a few iterations.\n• The first version can be very basic.'
+        ];
+        const closers = [
+            '', '\n\nWant me to go deeper on any of these?', '\n\nLet me know if that helps!',
+            '\n\nShould I turn this into a checklist?', '\n\nHappy to refine this further.'
+        ];
+        const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+        function randomReply(query) {
+            const short = query.length > 60 ? query.slice(0, 57) + '...' : query;
+            return `${pick(openers)} You asked: "${short}"\n\n${pick(bodies)}${pick(closers)}`;
+        }
+
+        // Simulate AI Streaming Response
+        function sendQuery(text) {
+            promptInput.value = '';
+
+            // Ensure chat stream is visible and full-screen
+            chatStreamContainer.classList.remove('hidden');
+            if (!body.classList.contains('chat-active')) {
+                enterChatMode();
+            }
+
+            addUserMessage(text);
+            const aiBubble = addAiMessage();
+            scrollToBottom();
+            updateActiveMarker();
+
+            const responseText = randomReply(text);
+            let index = 0;
+
+            // Small "thinking" delay before streaming starts
+            const startTimer = setTimeout(() => {
+                const interval = setInterval(() => {
+                    const stick = isNearBottom();
+                    if (index < responseText.length) {
+                        index++;
+                        aiBubble.textContent = responseText.substring(0, index);
+                        if (stick) scrollToBottom();
+                    } else {
+                        clearInterval(interval);
+                    }
+                }, 15);
+                activeStreams.push(interval);
+            }, 400);
+            activeStreams.push(startTimer);
+        }
+
+        // New Chat reset — clears the whole conversation
+        btnNewChat.addEventListener('click', () => {
+            activeStreams.forEach(id => { clearInterval(id); clearTimeout(id); });
+            activeStreams = [];
+            chatMessages.innerHTML = '';
+            queryRows = [];
+            queryRail.innerHTML = '';
+            queryRail.classList.remove('has-items', 'fade-top', 'fade-bottom');
+            hideRailTip();
+            exitChatMode();
+            promptInput.value = '';
+            promptInput.focus();
+        });
+
+        // Toggle Deeper Research Pill Style
+        let isDeeperResearchActive = false;
+        btnDeeperResearch.addEventListener('click', () => {
+            isDeeperResearchActive = !isDeeperResearchActive;
+            if (isDeeperResearchActive) {
+                btnDeeperResearch.classList.remove('bg-blue-50', 'text-blue-600');
+                btnDeeperResearch.classList.add('bg-blue-600', 'text-white');
+            } else {
+                btnDeeperResearch.classList.remove('bg-blue-600', 'text-white');
+                btnDeeperResearch.classList.add('bg-blue-50', 'text-blue-600');
+            }
+        });
+
+        // Mic Button Animation Feedback
+        micBtn.addEventListener('click', () => {
+            micBtn.classList.toggle('scale-110');
+            if (micBtn.classList.contains('scale-110')) {
+                promptInput.placeholder = "Listening...";
+            } else {
+                promptInput.placeholder = "Ask me anything...";
+            }
+        });
+    </script>
+</body>
+</html>
